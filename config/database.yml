@@ -1,0 +1,10 @@
+production:
+  adapter: mysql2
+  database: redmine_production
+  host: <%= ENV.fetch("DB_HOST", "redmine_7-db") %>
+  username: <%= ENV.fetch("DB_USERNAME", "redmine") %>
+  password: <%= ENV["MYSQL_PASSWORD"] %>
+  encoding: utf8mb4
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS", 5) %>
+  variables:
+    transaction_isolation: "READ-COMMITTED"
