@@ -17,7 +17,7 @@ RUN apt-get update -qq \
     && rm -rf /var/lib/apt/lists/*
 
 # database.yml is present so the Gemfile picks the mysql2 adapter gem.
-COPY Gemfile ./
+COPY Gemfile Gemfile.local ./
 COPY config/database.yml config/database.yml
 RUN bundle install && rm -rf "${BUNDLE_PATH}"/ruby/*/cache
 
