@@ -1,0 +1,2 @@
+# Morse: puma as the production app server (Redmine ships it only in :test)
+gem 'puma'
