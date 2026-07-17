@@ -1,0 +1,69 @@
+<% require "dotenv"; Dotenv.load(".env") %>
+
+service: redmine_7
+
+image: itsterry/redmine_7-app
+
+servers:
+  web:
+    - 167.233.22.144
+
+proxy:
+  ssl: true
+  hosts:
+    - tix.morsedigital.com
+    - tickets.morsedigital.com
+  app_port: 3000
+
+registry:
+  username: itsterry
+  password:
+    - KAMAL_REGISTRY_PASSWORD
+
+env:
+  secret:
+    - SECRET_KEY_BASE
+    - MYSQL_PASSWORD
+    - SMTP_USERNAME
+    - SMTP_PASSWORD
+  clear:
+    RAILS_ENV: production
+    RAILS_SERVE_STATIC_FILES: "true"
+    RAILS_LOG_TO_STDOUT: "true"
+    WEB_CONCURRENCY: "2"
+    RAILS_MAX_THREADS: "5"
+
+volumes:
+  - "/var/redmine/files:/redmine/files"
+
+builder:
+  arch:
+    - amd64
+  cache:
+    type: registry
+    options: mode=max
+
+aliases:
+  console: app exec --interactive --reuse "bin/rails console"
+  dbc: app exec --interactive --reuse "bin/rails dbconsole"
+  logs: app logs -f
+  shell: app exec --interactive --reuse "bash"
+  migrate: app exec "bin/rails db:migrate RAILS_ENV=production"
+
+accessories:
+  db:
+    image: mysql:8.4
+    host: 167.233.22.144
+    port: "3307:3306"
+    env:
+      clear:
+        MYSQL_ROOT_HOST: "%"
+        MYSQL_DATABASE: redmine_production
+        MYSQL_USER: redmine
+      secret:
+        - MYSQL_ROOT_PASSWORD
+        - MYSQL_PASSWORD
+    files:
+      - config/my.cnf:/etc/mysql/conf.d/redmine.cnf
+    directories:
+      - data:/var/lib/mysql

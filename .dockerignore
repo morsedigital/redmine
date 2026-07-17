@@ -1,0 +1,11 @@
+.git
+.env
+.kamal/secrets
+log/*
+tmp/*
+files/*
+public/assets
+node_modules
+test
+spec
+*.md
