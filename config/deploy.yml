@@ -14,6 +14,10 @@ proxy:
     - tix.morsedigital.com
     - tickets.morsedigital.com
   app_port: 3000
+  healthcheck:
+    path: /login
+    interval: 3
+    timeout: 5
 
 registry:
   username: itsterry
