@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM ruby:4.0.6-slim
+FROM ruby:4.0.10-slim
 
 ENV RAILS_ENV=production \
     BUNDLE_WITHOUT=development:test \
