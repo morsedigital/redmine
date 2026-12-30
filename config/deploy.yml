@@ -58,7 +58,7 @@ accessories:
   db:
     image: mysql:8.4
     host: 167.233.22.144
-    port: "3307:3306"
+    port: "127.0.0.1:3307:3306"
     env:
       clear:
         MYSQL_ROOT_HOST: "%"
